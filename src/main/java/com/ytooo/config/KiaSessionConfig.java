@@ -30,7 +30,7 @@ public class KiaSessionConfig {
     public KieFileSystem kieFileSystem() throws IOException {
         KieFileSystem kieFileSystem = getKieServices().newKieFileSystem();
         for (Resource file : getRuleFiles()) {
-            kieFileSystem.write(ResourceFactory.newClassPathResource(RULES_PATH + file.getFilename(), "UTF-8"));
+            kieFileSystem.write(ResourceFactory.newUrlResource(file.getURL()));
         }
         return kieFileSystem;
     }
